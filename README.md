@@ -67,7 +67,7 @@ Each relative byte offset is calculated by doubling the encoded index. The origi
 
 Detailed test results and execution evidence are provided in the Test Report and Evidence folder.
 
-7. **AI Assistance Declaration**
+## 7. AI Assistance Declaration
 
 ChatGPT was used to assist with understanding Assembly Language instructions, reviewing the implementation, explaining register usage, checking test results, and preparing project documentation
 
