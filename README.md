@@ -74,8 +74,3 @@ ChatGPT was used to assist with understanding Assembly Language instructions, re
 ## 8. Team Declaration
 
 All team members confirm that they have worked collaboratively, reviewed the submitted implementation, understand its computational logic, and are able to explain and modify the application during the project discussion.
-
-
-## 8. Team Declaration
-
-All team members confirm that they have worked collaboratively, reviewed the submitted implementation, understand its computational logic, and are able to explain and modify the application during the project discussion.
