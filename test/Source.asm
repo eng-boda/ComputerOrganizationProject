@@ -1,12 +1,13 @@
 INCLUDE Irvine32.inc
+INCLUDE COAOutput.inc
 
 .386
 .stack 4096
 
 .data
-lookupTable WORD 10, 20, 30, 40, 100, 200, 300, 65535
-encodedIndices BYTE 7, 0, 3, 7, 1, 2
-total DWORD 0
+lookupTable WORD 100, 200, 300, 400, 500, 600, 700, 800
+encodedIndices BYTE 3, 3, 0, 7, 3, 1
+totalValue DWORD 0
 decodedValues WORD 6 DUP(0)
 byteOffsets DWORD 6 DUP(0)
 titleMsg BYTE "LOOKUP TABLE DATA RECONSTRUCTION ENGINE", 0
@@ -32,48 +33,28 @@ main PROC
 		inc esi
 		loop getTotal
 
-	mov total , eax
-	
-	mov edx , OFFSET titleMsg
+	mov totalValue , eax
+
+	resultsReady:
+		nop
+
+	; Print title
+	mov edx, OFFSET titleMsg
 	call WriteString
 	call Crlf
 	call Crlf
 
-	mov edx , OFFSET offsetMsg
-	call WriteString
+	; Print relative byte offsets
+	COA_PrintArray offsetMsg, byteOffsets, 6, TYPE byteOffsets, 0, 0
 
-	mov ecx , 6
-	mov esi , 0
+	; Print decoded values
+	COA_PrintArray decodedMsg, decodedValues, 6, TYPE decodedValues, 0, 0
 
-	printOffset:
-		mov eax , DWORD PTR [byteOffsets + esi * 4]
-		call WriteDec
-		mov edx , OFFSET space
-		call WriteString
-		INC esi
-		loop printOffset
+	; Print total value
+	COA_PrintArray totalMsg, totalValue, 1, TYPE totalValue, 0, 0
 
-	call Crlf
-	mov edx , OFFSET decodedMsg
-	call WriteString
-
-	mov ecx , 6
-	mov esi , 0
-
-	printDecoded:
-		movzx eax , WORD PTR [decodedValues + esi * 2]
-		call WriteDec
-		mov edx , OFFSET space
-		call WriteString
-		INC esi
-		loop printDecoded
-
-	call Crlf
-	mov edx , OFFSET totalMsg
-	call WriteString
-	mov eax , total
-	call WriteDec
-	call Crlf
+	evidenceReady:
+		nop
 
 	exit
 main ENDP

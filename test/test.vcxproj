@@ -165,7 +165,9 @@
     </MASM>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <MASM Include="Source.asm" />
+    <MASM Include="Source.asm">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Win32|Win32'">false</ExcludedFromBuild>
+    </MASM>
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
